@@ -1,0 +1,44 @@
+run:
+  name: sft_smoke
+  output_root: outputs/runs/sft_smoke
+  seed: 42
+
+model:
+  name_or_path: HuggingFaceTB/SmolLM2-135M
+  trust_remote_code: false
+
+dataset:
+  name: trl-lib/Capybara
+  split: train
+  train_examples: 256
+  eval_examples: 32
+  source_format: messages
+  text_field: text
+  prompt_field: prompt
+  completion_field: completion
+
+training:
+  max_seq_length: 512
+  max_steps: 20
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 0.0002
+  logging_steps: 1
+  save_steps: 10
+  save_total_limit: 2
+  eval_steps: 10
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+
+lora:
+  enabled: true
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj

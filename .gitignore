@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local virtual environments
+.venv/
+venv/
+
+# Runtime artifacts
+logs/
+outputs/
+models/
+
+# Local datasets and caches
+data/*
+!data/.gitkeep
+.cache/
+
+# Editor and OS noise
+.DS_Store
+.vscode/
+.idea/
+

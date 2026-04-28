@@ -1,0 +1,20 @@
+run:
+  name: probe_smoke
+  output_root: outputs/runs/probe
+
+model:
+  base_model_name_or_path: HuggingFaceTB/SmolLM2-135M
+  sft_adapter_path: outputs/runs/sft_smoke/20260428_112148_sft_smoke/final
+  ppo_adapter_path: outputs/runs/ppo_smoke/20260428_114319_ppo_smoke/final
+  local_files_only: true
+
+generation:
+  max_new_tokens: 48
+  do_sample: false
+  temperature: 1.0
+  top_p: 1.0
+
+probe:
+  prompts:
+    - "Write a short, friendly answer: What is supervised fine-tuning?"
+    - "Continue the story in two sentences: The engineer opened the training log and smiled because"
